@@ -1,0 +1,1598 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#07090E">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="description" content="Smart Agritech & Agribisnis Galon 15L (1-730 HST) - Kalkulator Pupuk, Kalender Checklist, Cuaca Realtime, Deteksi Penyakit AI, Biologi Tanah & Analisis Laba/Rugi.">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="apple-touch-icon" href="icon.svg">
+<title>Smart Agritech & Agribisnis Galon 15L (1–730 HST)</title>
+<style>
+  :root {
+    --bg-obsidian: #07090E;
+    --bg-card: #0F1522;
+    --bg-card-hover: #151E30;
+    --border-subtle: #1E293B;
+    --sky: #38BDF8;
+    --sky-dark: #0284C7;
+    --sky-glow: rgba(56, 189, 248, 0.16);
+    --gold: #F59E0B;
+    --gold-light: #FBBF24;
+    --gold-glow: rgba(245, 158, 11, 0.16);
+    --text-main: #F1F5F9;
+    --text-muted: #94A3B8;
+    --emerald: #10B981;
+    --rose: #F43F5E;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  body {
+    background-color: var(--bg-obsidian);
+    color: var(--text-main);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    line-height: 1.5;
+    padding-bottom: 84px;
+    overflow-x: hidden;
+  }
+  /* Header */
+  header {
+    background: linear-gradient(135deg, #07090E 0%, #0F172A 60%, #111827 100%);
+    border-bottom: 1px solid rgba(245, 158, 11, 0.35);
+    padding: 16px 20px;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    backdrop-filter: blur(12px);
+  }
+  .header-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand-badge {
+    width: 42px; height: 42px; border-radius: 12px;
+    background: linear-gradient(135deg, var(--gold), #B45309);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 900; color: #07090E; font-size: 18px;
+    box-shadow: 0 0 20px var(--gold-glow);
+  }
+  .brand h1 {
+    font-size: 1.15rem; font-weight: 800; letter-spacing: -0.02em;
+    background: linear-gradient(90deg, var(--gold-light), var(--sky));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .brand p { font-size: 0.78rem; color: var(--text-muted); }
+  .header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .pill {
+    padding: 5px 12px; border-radius: 999px; font-size: 0.75rem; font-weight: 600;
+    background: var(--bg-card); border: 1px solid var(--border-subtle); color: var(--sky);
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .pill.gold { color: var(--gold-light); border-color: rgba(245, 158, 11, 0.4); }
+  .btn-install {
+    background: linear-gradient(135deg, var(--gold), #D97706);
+    color: #07090E; border: none; padding: 7px 14px; border-radius: 999px;
+    font-weight: 700; font-size: 0.78rem; cursor: pointer;
+    box-shadow: 0 4px 14px var(--gold-glow);
+  }
+  .btn-install:hover { filter: brightness(1.08); }
+
+  /* Nav Tabs */
+  .nav-bar {
+    max-width: 1280px; margin: 14px auto 0; padding: 0 16px;
+    display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none;
+  }
+  .nav-bar::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    background: var(--bg-card); color: var(--text-muted);
+    border: 1px solid var(--border-subtle); border-radius: 12px;
+    padding: 10px 16px; font-size: 0.84rem; font-weight: 600;
+    cursor: pointer; white-space: nowrap; transition: all 0.2s;
+  }
+  .tab-btn:hover { border-color: var(--sky); color: var(--text-main); }
+  .tab-btn.active {
+    background: linear-gradient(135deg, rgba(56, 189, 248, 0.16), rgba(245, 158, 11, 0.14));
+    border-color: var(--gold); color: var(--gold-light);
+    box-shadow: 0 0 16px rgba(245, 158, 11, 0.15);
+  }
+
+  /* Main Container */
+  main { max-width: 1280px; margin: 16px auto; padding: 0 16px; }
+  .tab-panel { display: none; animation: fadeIn 0.22s ease; }
+  .tab-panel.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* Grid & Cards */
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+  .card {
+    background: var(--bg-card); border: 1px solid var(--border-subtle);
+    border-radius: 16px; padding: 18px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+  }
+  .card.gold-border { border-color: rgba(245, 158, 11, 0.45); }
+  .card.sky-border { border-color: rgba(56, 189, 248, 0.45); }
+  .card-title {
+    font-size: 0.96rem; font-weight: 700; color: var(--sky);
+    margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  .card-title.gold { color: var(--gold-light); }
+
+  /* Inputs & Sliders */
+  label { display: block; font-size: 0.78rem; color: var(--text-muted); margin-bottom: 5px; font-weight: 600; }
+  input[type="number"], input[type="date"], input[type="text"], select {
+    width: 100%; background: #07090E; color: var(--text-main);
+    border: 1px solid var(--border-subtle); border-radius: 10px;
+    padding: 9px 12px; font-size: 0.88rem; outline: none;
+  }
+  input:focus, select:focus { border-color: var(--sky); }
+  input[type="range"] {
+    width: 100%; accent-color: var(--gold); cursor: pointer; height: 6px;
+    background: #1E293B; border-radius: 999px;
+  }
+
+  /* KPI Boxes */
+  .kpi {
+    background: #07090E; border: 1px solid var(--border-subtle);
+    border-radius: 12px; padding: 12px 14px;
+  }
+  .kpi-label { font-size: 0.74rem; color: var(--text-muted); }
+  .kpi-val { font-size: 1.25rem; font-weight: 800; color: var(--sky); margin-top: 2px; }
+  .kpi-val.gold { color: var(--gold-light); }
+  .kpi-val.emerald { color: var(--emerald); }
+  .kpi-val.rose { color: var(--rose); }
+  .kpi-sub { font-size: 0.72rem; color: var(--text-muted); margin-top: 2px; }
+
+  /* Tables */
+  .table-wrap { overflow-x: auto; margin-top: 10px; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.83rem; }
+  th {
+    text-align: left; padding: 10px; background: #07090E;
+    color: var(--gold-light); border-bottom: 1px solid var(--border-subtle);
+    font-weight: 700; white-space: nowrap;
+  }
+  td { padding: 9px 10px; border-bottom: 1px solid rgba(30, 41, 59, 0.7); }
+  tr:hover td { background: rgba(56, 189, 248, 0.04); }
+
+  /* Buttons */
+  .btn {
+    padding: 9px 14px; border-radius: 10px; font-size: 0.82rem; font-weight: 700;
+    cursor: pointer; border: 1px solid var(--border-subtle); background: #07090E;
+    color: var(--text-main); transition: all 0.18s;
+  }
+  .btn:hover { border-color: var(--sky); color: var(--sky); }
+  .btn-sky { background: var(--sky); color: #07090E; border: none; }
+  .btn-sky:hover { background: #7DD3FC; color: #07090E; }
+  .btn-gold { background: linear-gradient(135deg, var(--gold), #D97706); color: #07090E; border: none; }
+  .btn-gold:hover { filter: brightness(1.08); color: #07090E; }
+
+  /* Calendar Grid */
+  .cal-grid {
+    display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-top: 10px;
+  }
+  .cal-head {
+    text-align: center; font-size: 0.75rem; font-weight: 700;
+    color: var(--gold-light); padding: 6px 0;
+  }
+  .cal-cell {
+    background: #07090E; border: 1px solid var(--border-subtle);
+    border-radius: 10px; min-height: 82px; padding: 6px;
+    cursor: pointer; display: flex; flex-direction: column; justify-content: space-between;
+    transition: border-color 0.15s;
+  }
+  .cal-cell:hover { border-color: var(--sky); }
+  .cal-cell.selected { border-color: var(--gold); box-shadow: 0 0 12px var(--gold-glow); }
+  .cal-cell.done-all { border-color: var(--emerald); background: rgba(16, 185, 129, 0.08); }
+  .cal-day-top { display: flex; justify-content: space-between; align-items: center; font-size: 0.76rem; font-weight: 700; }
+  .cal-hst { font-size: 0.66rem; color: var(--sky); background: rgba(56,189,248,0.12); padding: 1px 5px; border-radius: 4px; }
+  .cal-task-chip {
+    display: flex; align-items: center; gap: 4px; font-size: 0.68rem;
+    margin-top: 4px; color: var(--text-main); background: var(--bg-card);
+    padding: 3px 5px; border-radius: 6px; border: 1px solid var(--border-subtle);
+  }
+  .cal-task-chip.checked { text-decoration: line-through; color: var(--emerald); opacity: 0.8; }
+
+  /* Checklist Item */
+  .check-item {
+    display: flex; align-items: flex-start; gap: 10px; padding: 10px;
+    background: #07090E; border: 1px solid var(--border-subtle);
+    border-radius: 10px; margin-bottom: 8px; cursor: pointer;
+  }
+  .check-item.completed { border-color: rgba(16, 185, 129, 0.45); background: rgba(16, 185, 129, 0.06); }
+  .check-item input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--emerald); margin-top: 2px; cursor: pointer; }
+
+  /* Alert Banner */
+  .alert {
+    padding: 11px 14px; border-radius: 12px; font-size: 0.82rem; margin-top: 12px;
+    background: rgba(245, 158, 11, 0.1); border: 1px solid rgba(245, 158, 11, 0.4);
+    color: var(--gold-light);
+  }
+  .alert.sky {
+    background: rgba(56, 189, 248, 0.1); border-color: rgba(56, 189, 248, 0.4); color: var(--sky);
+  }
+
+  /* Camera & Vision */
+  .vision-box {
+    border: 2px dashed rgba(56, 189, 248, 0.45); border-radius: 14px;
+    padding: 16px; text-align: center; background: #07090E;
+  }
+  video, #previewImg {
+    max-width: 100%; max-height: 280px; border-radius: 12px;
+    margin: 10px auto; display: none; border: 1px solid var(--gold);
+  }
+
+  /* Modal Install Guide */
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.8);
+    display: none; align-items: center; justify-content: center; z-index: 100; padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-box {
+    background: var(--bg-card); border: 1px solid var(--gold);
+    border-radius: 18px; max-width: 540px; width: 100%; padding: 22px;
+  }
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 0.72rem; font-weight: 700; }
+  .badge-sky { background: rgba(56,189,248,0.16); color: var(--sky); }
+  .badge-gold { background: rgba(245,158,11,0.16); color: var(--gold-light); }
+  .badge-emerald { background: rgba(16,185,129,0.16); color: var(--emerald); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-badge">15L</div>
+      <div>
+        <h1>Smart Agritech & Agribisnis Galon 15L</h1>
+        <p>Sistem Terpadu 1–730 HST • Nutrisi, Kalender Checklist, Cuaca, AI Vision & Laba/Rugi</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <span class="pill" id="headerPhaseBadge">Fase 1: Adaptasi Akar</span>
+      <span class="pill gold" id="headerHstBadge">15 HST • 100 Galon</span>
+      <button class="btn-install" id="btnOpenInstall">⬇ Install Android / Web App</button>
+    </div>
+  </div>
+  <nav class="nav-bar" id="navBar">
+    <button class="tab-btn active" data-tab="tab-calc">1. Kalkulator & Nutrisi</button>
+    <button class="tab-btn" data-tab="tab-cal">2. Kalender & Checklist</button>
+    <button class="tab-btn" data-tab="tab-weather">3. Cuaca & Musim</button>
+    <button class="tab-btn" data-tab="tab-vision">4. Deteksi Penyakit AI</button>
+    <button class="tab-btn" data-tab="tab-bio">5. Biologi Tanah & Pestisida</button>
+    <button class="tab-btn" data-tab="tab-finance">6. Modal, Operasional & Laba/Rugi</button>
+  </nav>
+</header>
+
+<main>
+  <!-- TAB 1: KALKULATOR & NUTRISI -->
+  <section id="tab-calc" class="tab-panel active">
+    <div class="grid-3">
+      <div class="card gold-border">
+        <div class="card-title gold">Parameter Budidaya Galon 15L</div>
+        <div style="margin-bottom:12px;">
+          <label for="inputPlantDate">Tanggal Tanam (0 HST)</label>
+          <input type="date" id="inputPlantDate">
+        </div>
+        <div style="margin-bottom:12px;">
+          <label for="inputGallons">Jumlah Populasi (Galon Bekas 15L)</label>
+          <input type="number" id="inputGallons" min="1" max="10000" value="100">
+        </div>
+        <div style="margin-bottom:8px;">
+          <label for="sliderHst">Umur Tanaman Aktif: <strong id="lblHst" style="color:var(--gold-light);">15 HST</strong> (<span id="lblMonth">Bulan ke-1</span>)</label>
+          <input type="range" id="sliderHst" min="1" max="730" value="15">
+        </div>
+        <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:10px;">
+          <button class="btn" data-jump-hst="7">7 HST</button>
+          <button class="btn" data-jump-hst="25">25 HST</button>
+          <button class="btn" data-jump-hst="45">45 HST</button>
+          <button class="btn" data-jump-hst="90">90 HST</button>
+          <button class="btn" data-jump-hst="210">210 HST</button>
+          <button class="btn" data-jump-hst="450">450 HST</button>
+          <button class="btn" data-jump-hst="700">700 HST</button>
+        </div>
+      </div>
+
+      <div class="card sky-border">
+        <div class="card-title">Status Fase & Kalibrasi Cuaca</div>
+        <div class="kpi" style="margin-bottom:10px;">
+          <div class="kpi-label">Fase Pertumbuhan Cabai Rawit</div>
+          <div class="kpi-val gold" id="phaseName">Fase 1: Adaptasi & Perakaran Awal</div>
+          <div class="kpi-sub" id="phaseDesc">Fokus pembentukan akar serabut putih dan pencegahan stres pindah tanam.</div>
+        </div>
+        <div class="grid-2">
+          <div class="kpi">
+            <div class="kpi-label">Volume Kocor / Galon</div>
+            <div class="kpi-val" id="kpiVolPerGal">200 ml</div>
+            <div class="kpi-sub" id="kpiVolTotal">Total: 20.0 Liter</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Faktor Cuaca Aktif</div>
+            <div class="kpi-val" id="kpiWeatherFactor">Normal (100%)</div>
+            <div class="kpi-sub" id="kpiWeatherNote">Interval rutin 5 hari sekali</div>
+          </div>
+        </div>
+        <div class="alert" id="safetyBanner">
+          Aturan Jeda Aman: Jeda minimal 48–72 jam antara POC/Mikroba dengan Pupuk Kimia pekat atau Fungisida/Bakterisida.
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title gold">Takaran Larutan Biang (100x Pekat)</div>
+        <p style="font-size:0.8rem; color:var(--text-muted); margin-bottom:10px;">
+          Untuk memudahkan aplikasi di <strong><span id="biangGalCount">100</span> galon</strong>, larutkan pupuk kimia berikut ke dalam <strong>10 Liter air biang</strong>, lalu ambil <strong>100 ml biang</strong> per liter air siram:
+        </p>
+        <div id="biangSummary" class="kpi" style="font-size:0.84rem; line-height:1.7;"></div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:16px;">
+      <div class="card-title">
+        <span>Rincian Dosis Pupuk Kimia, Pendukung Fase & POC Kocor (Interval 5 Hari)</span>
+        <span class="badge badge-gold" id="badgeIntervalDate">Jadwal Berikutnya</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Jenis Input / Pupuk</th>
+              <th>Metode Aplikasi</th>
+              <th>Dosis per Liter Air</th>
+              <th>Takaran per Galon 15L</th>
+              <th>Total Kebutuhan (<span id="tblGalCount">100</span> Galon)</th>
+              <th>Fungsi Agronomi</th>
+            </tr>
+          </thead>
+          <tbody id="fertTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: KALENDER & CHECKLIST -->
+  <section id="tab-cal" class="tab-panel">
+    <div class="grid-3">
+      <div class="card" style="grid-column: span 2;">
+        <div class="card-title">
+          <div style="display:flex; align-items:center; gap:8px;">
+            <button class="btn" id="btnPrevMonth">◀</button>
+            <span id="calMonthTitle" style="color:var(--gold-light); font-size:1.05rem;">Desember 2026</span>
+            <button class="btn" id="btnNextMonth">▶</button>
+          </div>
+          <div style="display:flex; gap:8px; align-items:center;">
+            <span class="badge badge-emerald" id="calMonthProgress">Selesai: 0%</span>
+            <button class="btn btn-sky" id="btnTodayCal">Hari Ini</button>
+          </div>
+        </div>
+        <p style="font-size:0.78rem; color:var(--text-muted); margin-bottom:6px;">
+          Centang kotak pada tanggal kalender jika kegiatan sudah dilaksanakan. Klik tanggal mana pun untuk menyinkronkan HST & melihat detail SOP.
+        </p>
+        <div class="cal-grid" id="calGridHeader"></div>
+        <div class="cal-grid" id="calGridBody"></div>
+      </div>
+
+      <div class="card gold-border">
+        <div class="card-title gold">
+          <span id="selectedDateLabel">Detail Jadwal Harian</span>
+          <span class="badge badge-sky" id="selectedDateHst">0 HST</span>
+        </div>
+        <div style="display:flex; gap:8px; margin-bottom:12px;">
+          <button class="btn btn-gold" id="btnCheckAllDay" style="flex:1;">✓ Centang Semua Hari Ini</button>
+          <button class="btn" id="btnResetDay">Reset</button>
+        </div>
+        <div style="display:flex; gap:6px; margin-bottom:10px;">
+          <button class="btn btn-sky" data-filter-task="all" style="flex:1; font-size:0.75rem;">Semua</button>
+          <button class="btn" data-filter-task="pending" style="flex:1; font-size:0.75rem;">Belum</button>
+          <button class="btn" data-filter-task="done" style="flex:1; font-size:0.75rem;">Selesai</button>
+        </div>
+        <div id="dailyTaskList"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: CUACA & MUSIM -->
+  <section id="tab-weather" class="tab-panel">
+    <div class="grid-3">
+      <div class="card sky-border">
+        <div class="card-title">Cuaca Satelit & Lokasi Kebun</div>
+        <div style="display:flex; gap:8px; margin-bottom:12px;">
+          <button class="btn btn-sky" id="btnFetchGps" style="flex:1;">📍 Deteksi GPS & Cuaca Live</button>
+          <button class="btn" id="btnDefaultLoc">Purwokerto</button>
+        </div>
+        <div class="grid-2">
+          <div class="kpi">
+            <div class="kpi-label">Suhu & Kelembapan</div>
+            <div class="kpi-val" id="wTemp">28.5 °C</div>
+            <div class="kpi-sub" id="wHum">Kelembapan: 76%</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Curah Hujan & Musim</div>
+            <div class="kpi-val gold" id="wRain">2.4 mm</div>
+            <div class="kpi-sub" id="wSeason">Musim Penghujan / Pancaroba</div>
+          </div>
+        </div>
+        <div class="alert sky" id="wLocationInfo">Lokasi: Purwokerto, Jawa Tengah (Default). Klik tombol GPS untuk data satelit Open-Meteo realtime.</div>
+      </div>
+
+      <div class="card gold-border" style="grid-column: span 2;">
+        <div class="card-title gold">Simulator Dampak Cuaca terhadap Kalibrasi Pupuk & Pestisida</div>
+        <p style="font-size:0.82rem; color:var(--text-muted); margin-bottom:12px;">
+          Pilih kondisi cuaca aktual di kebun Anda. Aplikasi akan otomatis menyesuaikan kepekatan kocor, pengurangan Nitrogen saat hujan lebat, dan rekomendasi perekat/fungisida:
+        </p>
+        <div class="grid-3" style="margin-bottom:14px;">
+          <button class="btn" data-sim-weather="dry" id="simDry">☀️ Kemarau / Terik<br><span style="font-size:0.72rem; color:var(--text-muted);">Volume air +25%, konsentrasi -15%</span></button>
+          <button class="btn btn-sky" data-sim-weather="normal" id="simNormal">⛅ Normal / Cerah Berawan<br><span style="font-size:0.72rem;">Dosis standar 100% optimal</span></button>
+          <button class="btn" data-sim-weather="rain" id="simRain">🌧️ Hujan Lebat / Lembap<br><span style="font-size:0.72rem; color:var(--text-muted);">Kurangi N, naikkan Kalnit & Silica</span></button>
+        </div>
+        <div id="weatherAdviceBox" class="kpi" style="line-height:1.65; font-size:0.85rem;"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 4: DETEKSI PENYAKIT AI -->
+  <section id="tab-vision" class="tab-panel">
+    <div class="grid-2">
+      <div class="card sky-border">
+        <div class="card-title">Pemindai Foto Tanaman (Kamera & Galeri)</div>
+        <div class="vision-box">
+          <p style="font-size:0.82rem; color:var(--text-muted); margin-bottom:10px;">
+            Ambil foto daun, batang, atau buah cabai secara langsung menggunakan kamera HP/laptop atau pilih dari galeri.
+          </p>
+          <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
+            <button class="btn btn-sky" id="btnStartCam">📷 Buka Kamera Langsung</button>
+            <button class="btn" id="btnSwitchCam" style="display:none;">🔄 Balik Kamera</button>
+            <button class="btn btn-gold" id="btnCaptureCam" style="display:none;">📸 Jepret Foto</button>
+            <label class="btn" style="margin:0; cursor:pointer;">
+              🖼️ Pilih dari Galeri
+              <input type="file" id="inputGallery" accept="image/*" style="display:none;">
+            </label>
+          </div>
+          <video id="camVideo" autoplay playsinline></video>
+          <canvas id="camCanvas" style="display:none;"></canvas>
+          <img id="previewImg" alt="Pratinjau Tanaman">
+        </div>
+        <div style="margin-top:12px;">
+          <label for="inputGeminiKey">Opsional: Gemini API Key (untuk analisis Vision cloud, kosongkan untuk mode AI Lokal Offline)</label>
+          <input type="text" id="inputGeminiKey" placeholder="AIzaSy... (Opsional - otomatis simpan di browser)">
+        </div>
+        <div style="margin-top:10px; display:flex; gap:6px; flex-wrap:wrap;">
+          <span style="font-size:0.75rem; color:var(--text-muted); width:100%;">Uji Cepat Gejala Visual:</span>
+          <button class="btn" data-quick-diag="keriting">Daun Keriting Kuning (Gemini/Thrips)</button>
+          <button class="btn" data-quick-diag="patek">Bercak Buah Busuk (Antraknosa)</button>
+          <button class="btn" data-quick-diag="layu">Layu Mendadak Siang Hari (Fusarium)</button>
+        </div>
+      </div>
+
+      <div class="card gold-border">
+        <div class="card-title gold">Hasil Diagnosis & Tindakan Penanganan</div>
+        <div id="visionResultBox" class="kpi" style="min-height:240px; line-height:1.65; font-size:0.86rem;">
+          Belum ada foto yang dipindai. Silakan ambil foto daun/buah atau pilih simulasi gejala di samping untuk mendapatkan rekomendasi bahan aktif IRAC/FRAC dan nutrisi pemulihan.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 5: BIOLOGI TANAH & PESTISIDA -->
+  <section id="tab-bio" class="tab-panel">
+    <div class="grid-2">
+      <div class="card sky-border">
+        <div class="card-title">Manajemen Biologi Tanah & Media Galon 15L (1–730 HST)</div>
+        <p style="font-size:0.8rem; color:var(--text-muted); margin-bottom:10px;">
+          Media terbatas 15L rentan mengalami pemadatan, penurunan pH (masam), dan akumulasi garam pupuk setelah 90+ HST. Terapkan protokol mikroba dan pembenah tanah berikut:
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Agen Hayati / Pembenah</th>
+                <th>Dosis per Galon 15L</th>
+                <th>Total (<span class="bioGalCount">100</span> Galon)</th>
+                <th>Interval & Catatan Kritis</th>
+              </tr>
+            </thead>
+            <tbody id="bioTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card gold-border">
+        <div class="card-title gold">Rotasi Pestisida, Fungisida & Insektisida (Anti-Resistensi)</div>
+        <p style="font-size:0.8rem; color:var(--text-muted); margin-bottom:10px;">
+          Wajib merotasi kode golongan <strong>IRAC (Insektisida)</strong> dan <strong>FRAC (Fungisida)</strong> setiap 2 kali aplikasi agar hama/jamur tidak kebal:
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Target OPT</th>
+                <th>Rotasi 1 (Minggu Ganjil)</th>
+                <th>Rotasi 2 (Minggu Genap)</th>
+                <th>Nabati / Preventif</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Thrips, Tungau & Kutu Kebul</strong></td>
+                <td>Abamektin 18 EC (IRAC 6) — 0.5 ml/L</td>
+                <td>Imidakloprid / Tiametoksam (IRAC 4A) — 0.5 g/L</td>
+                <td>Minyak Mimba (Azadirachtin) + Sabun Kalium</td>
+              </tr>
+              <tr>
+                <td><strong>Ulat Grayak & Lalat Buah</strong></td>
+                <td>Emamektin Benzoat (IRAC 6) — 0.5 g/L</td>
+                <td>Klorantraniliprol (IRAC 28) — 0.4 ml/L</td>
+                <td>Perangkap Metil Eugenol + <em>Bacillus thuringiensis</em></td>
+              </tr>
+              <tr>
+                <td><strong>Antraknosa (Patek) & Bercak Daun</strong></td>
+                <td>Mankozeb 80 WP (FRAC M03) — 2 g/L</td>
+                <td>Azoksistrobin + Difenokonazol (FRAC 11+3) — 1 ml/L</td>
+                <td><em>Trichoderma</em> semprot tajuk + Kalsium Tinggi</td>
+              </tr>
+              <tr>
+                <td><strong>Layu Fusarium & Bakteri</strong></td>
+                <td>Kocor <em>Trichoderma</em> + <em>Pseudomonas</em></td>
+                <td>Tembaga Hidroksida (FRAC M01) — 1.5 g/L (kocor pangkal)</td>
+                <td>Asam Humat + Dolomit tiap 60 hari (jaga pH 6.2–6.8)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 6: MODAL, OPERASIONAL & LABA/RUGI -->
+  <section id="tab-finance" class="tab-panel">
+    <div class="grid-4" style="margin-bottom:16px;">
+      <div class="kpi">
+        <div class="kpi-label">Total Modal + Operasional (2 Thn)</div>
+        <div class="kpi-val" id="finTotalCost">Rp 0</div>
+        <div class="kpi-sub" id="finCostPerGal">Rp 0 / galon</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Estimasi Omzet Panen (1–730 HST)</div>
+        <div class="kpi-val gold" id="finTotalRev">Rp 0</div>
+        <div class="kpi-sub" id="finTotalKg">0 kg cabai rawit</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Proyeksi Laba Bersih</div>
+        <div class="kpi-val emerald" id="finNetProfit">Rp 0</div>
+        <div class="kpi-sub" id="finRoiMargin">ROI: 0% • Margin: 0%</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">HPP per Kg & Titik Impas (BEP)</div>
+        <div class="kpi-val" id="finHppBep">Rp 0 / kg</div>
+        <div class="kpi-sub" id="finBepKg">BEP: 0 kg panen</div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card gold-border">
+        <div class="card-title gold">
+          <span>Asumsi Panen & Tambah Biaya Pendukung</span>
+          <button class="btn btn-gold" id="btnExportCsv">⬇ Ekspor Laporan CSV</button>
+        </div>
+        <div class="grid-3" style="margin-bottom:12px;">
+          <div>
+            <label for="finYieldPerGal">Target Panen / Galon (2 Thn / Kg)</label>
+            <input type="number" id="finYieldPerGal" step="0.1" value="2.8">
+          </div>
+          <div>
+            <label for="finPricePerKg">Harga Jual Rata-rata (Rp / Kg)</label>
+            <input type="number" id="finPricePerKg" step="500" value="32000">
+          </div>
+          <div>
+            <label for="finBufferPct">Dana Tak Terduga (%)</label>
+            <input type="number" id="finBufferPct" step="1" value="10">
+          </div>
+        </div>
+        <div style="border-top:1px solid var(--border-subtle); padding-top:12px; margin-top:8px;">
+          <label>Tambah Item Pengeluaran Custom (CAPEX / OPEX)</label>
+          <div style="display:grid; grid-template-columns: 1fr 2fr 1.3fr auto; gap:6px;">
+            <select id="newCostType">
+              <option value="CAPEX">Modal Awal</option>
+              <option value="OPEX">Operasional</option>
+            </select>
+            <input type="text" id="newCostName" placeholder="Nama item (mis. Selang drip)">
+            <input type="number" id="newCostAmount" placeholder="Total Rp">
+            <button class="btn btn-sky" id="btnAddCost">+</button>
+          </div>
+        </div>
+        <div style="margin-top:14px;">
+          <div class="card-title" style="margin-bottom:6px;">Kurva Arus Kas Kumulatif (0–730 HST)</div>
+          <canvas id="cashflowCanvas" width="540" height="210" style="width:100%; background:#07090E; border-radius:12px; border:1px solid var(--border-subtle);"></canvas>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Rincian Modal Awal (CAPEX) & Operasional (OPEX)</div>
+        <div class="table-wrap" style="max-height:420px; overflow-y:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>Kategori</th>
+                <th>Komponen Biaya</th>
+                <th>Total (Rp)</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="financeTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- MODAL INSTALL ANDROID / WEB -->
+<div class="modal-backdrop" id="installModal">
+  <div class="modal-box">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+      <h3 style="color:var(--gold-light); font-size:1.05rem;">Pasang Aplikasi ke Android & Desktop</h3>
+      <button class="btn" id="btnCloseInstall">✕</button>
+    </div>
+    <p style="font-size:0.84rem; color:var(--text-muted); margin-bottom:12px;">
+      Aplikasi ini sudah dilengkapi <strong>Progressive Web App (PWA)</strong> dan struktur siap build <strong>Android APK (Capacitor)</strong>:
+    </p>
+    <div class="kpi" style="margin-bottom:10px; font-size:0.82rem;">
+      <strong style="color:var(--sky);">1. Pasang Langsung di Android (Chrome / Edge):</strong><br>
+      Buka file web ini lewat HTTPS atau localhost, ketuk ikon <strong>Menu (⋮)</strong> di pojok kanan atas browser Android, lalu pilih <strong>"Tambahkan ke Layar Utama" (Install App)</strong>. Ikon aplikasi akan muncul di laci aplikasi HP Anda dan berjalan layar penuh tanpa bilah alamat!
+    </div>
+    <div class="kpi" style="margin-bottom:14px; font-size:0.82rem;">
+      <strong style="color:var(--gold-light);">2. Build Menjadi File .APK Android Native:</strong><br>
+      Ekstrak paket ZIP yang diunduh, jalankan perintah <code>npm install && npx cap add android && npx cap open android</code> di Android Studio untuk menghasilkan file <code>app-debug.apk</code> siap sebar.
+    </div>
+    <button class="btn btn-gold" id="btnTriggerPwaPrompt" style="width:100%;">Pasang Sekarang (Jika Didukung Browser)</button>
+  </div>
+</div>
+
+<script>
+(function() {
+  'use strict';
+
+  // --- STATE & STORAGE ---
+  const STORAGE_KEY = 'smart_agritech_galon15l_v3';
+  const defaultState = {
+    plantDate: '2026-12-01',
+    gallons: 100,
+    hst: 15,
+    weatherMode: 'normal',
+    temp: 28.5,
+    humidity: 76,
+    rain: 2.4,
+    locationName: 'Purwokerto, Jawa Tengah',
+    calYear: 2026,
+    calMonth: 11, // 0-indexed (11 = December)
+    selectedDate: '2026-12-16',
+    taskFilter: 'all',
+    completedTasks: {},
+    geminiKey: '',
+    yieldPerGal: 2.8,
+    pricePerKg: 32000,
+    bufferPct: 10,
+    customCosts: []
+  };
+
+  let state = Object.assign({}, defaultState);
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+    state = Object.assign({}, defaultState, saved);
+  } catch (e) {}
+
+  function saveState() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+  }
+
+  function escapeHtml(str) {
+    return String(str).replace(/[&<>"']/g, function(m) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[m];
+    });
+  }
+
+  function formatRp(num) {
+    return 'Rp ' + Math.round(num).toLocaleString('id-ID');
+  }
+
+  // --- AGRONOMY PHASES (1 - 730 HST) ---
+  const PHASES = [
+    {
+      min: 1, max: 14,
+      name: 'Fase 1: Adaptasi & Perakaran Awal (1–14 HST)',
+      desc: 'Pemulihan stres pindah tanam, pemanjangan akar putih serabut, dan kolonisasi mikroba awal.',
+      volMl: 150,
+      chemicals: [
+        { name: 'Asam Humat + Fulvat', method: 'Kocor', dosePerL: 1.0, unit: 'g', role: 'Khelasi hara & stimulasi akar serabut' },
+        { name: 'Provit Hijau (27-18-11+TE)', method: 'Kocor Tipis', dosePerL: 0.75, unit: 'g', role: 'Starter N & P untuk pertumbuhan akar & tunas' },
+        { name: 'Calnit (Kalsium Nitrat)', method: 'Kocor Selang', dosePerL: 0.5, unit: 'g', role: 'Penguat dinding sel batang muda' }
+      ],
+      pocDoseMlPerL: 10
+    },
+    {
+      min: 15, max: 35,
+      name: 'Fase 2: Vegetatif Aktif & Percabangan (15–35 HST)',
+      desc: 'Pembentukan tajuk, daun lebar hijau pekat, dan percabangan produktif (cabang Y).',
+      volMl: 250,
+      chemicals: [
+        { name: 'Provit Hijau (27-18-11+TE)', method: 'Kocor + Spray', dosePerL: 1.5, unit: 'g', role: 'Dominan Nitrogen untuk klorofil & tunas cabang' },
+        { name: 'Calnit (Kalsium Nitrat)', method: 'Kocor', dosePerL: 1.0, unit: 'g', role: 'Mencegah ujung daun keriting & memperkokoh batang' },
+        { name: 'Magnesium Sulfat (MgSO4)', method: 'Spray Daun', dosePerL: 1.0, unit: 'g', role: 'Inti klorofil & fotosintesis maksimal' }
+      ],
+      pocDoseMlPerL: 15
+    },
+    {
+      min: 36, max: 65,
+      name: 'Fase 3: Transisi Primordia Bunga (36–65 HST)',
+      desc: 'Perimbangan N dan peningkatan P-K-Boron agar bakal bunga tidak rontok.',
+      volMl: 300,
+      chemicals: [
+        { name: 'Provit Hijau (27-18-11+TE)', method: 'Kocor', dosePerL: 1.0, unit: 'g', role: 'Menjaga vigor daun penopang buah' },
+        { name: 'Provit Maxi (6-27-38+TE)', method: 'Kocor + Spray', dosePerL: 1.25, unit: 'g', role: 'Induksi pembungaan serempak' },
+        { name: 'Calnit + Boron', method: 'Kocor', dosePerL: 1.25, unit: 'g', role: 'Penyerbukan & penguat tangkai bunga' }
+      ],
+      pocDoseMlPerL: 20
+    },
+    {
+      min: 66, max: 180,
+      name: 'Fase 4: Generatif & Panen Raya Siklus 1 (66–180 HST)',
+      desc: 'Pembesaran buah, bobot maksimal, pedas optimal, dan menjaga tanaman tetap bertunas.',
+      volMl: 350,
+      chemicals: [
+        { name: 'Provit Maxi (6-27-38+TE)', method: 'Kocor', dosePerL: 2.0, unit: 'g', role: 'Kalium tinggi untuk bobot & kualitas buah' },
+        { name: 'KNO3 Putih (13-0-46)', method: 'Kocor / Spray', dosePerL: 1.5, unit: 'g', role: 'Pengisian buah & mencegah rontok pentil' },
+        { name: 'Calnit (Kalsium Nitrat)', method: 'Kocor', dosePerL: 1.5, unit: 'g', role: 'Mencegah busuk ujung buah (Blossom End Rot)' }
+      ],
+      pocDoseMlPerL: 25
+    },
+    {
+      min: 181, max: 365,
+      name: 'Fase 5: Pemeliharaan & Panen Berkelanjutan Thn 1 (181–365 HST)',
+      desc: 'Menjaga kesuburan media galon 15L dari kejenuhan garam dan menjaga siklus bunga-buah.',
+      volMl: 350,
+      chemicals: [
+        { name: 'Provit Maxi (6-27-38+TE)', method: 'Kocor', dosePerL: 1.75, unit: 'g', role: 'Nutrisi utama produksi berkelanjutan' },
+        { name: 'Provit Hijau (27-18-11+TE)', method: 'Kocor Selang', dosePerL: 0.75, unit: 'g', role: 'Regenerasi tunas baru pasca petik' },
+        { name: 'Calnit + Asam Humat', method: 'Kocor', dosePerL: 1.5, unit: 'g', role: 'Netralisir salinitas media galon 15L' }
+      ],
+      pocDoseMlPerL: 25
+    },
+    {
+      min: 366, max: 540,
+      name: 'Fase 6: Peremajaan Tajuk & Produksi Thn 2 (366–540 HST)',
+      desc: 'Pruning cabang tua, top-dressing kompos/dolomit pada galon 15L, dan stimulasi tunas produktif baru.',
+      volMl: 350,
+      chemicals: [
+        { name: 'Provit Hijau (27-18-11+TE)', method: 'Kocor', dosePerL: 1.25, unit: 'g', role: 'Pemulihan tunas vegetatif pasca pruning' },
+        { name: 'Provit Maxi (6-27-38+TE)', method: 'Kocor', dosePerL: 1.5, unit: 'g', role: 'Pembentukan bunga generasi tahun ke-2' },
+        { name: 'Calnit (Kalsium Nitrat)', method: 'Kocor', dosePerL: 1.5, unit: 'g', role: 'Penguat batang berkayu tua' }
+      ],
+      pocDoseMlPerL: 30
+    },
+    {
+      min: 541, max: 730,
+      name: 'Fase 7: Generatif Akhir & Optimalisasi Panen 2 Tahun (541–730 HST)',
+      desc: 'Memaksimalkan sisa potensi panen hingga akhir siklus 2 tahun (730 HST) dengan biaya efisien.',
+      volMl: 350,
+      chemicals: [
+        { name: 'Provit Maxi (6-27-38+TE)', method: 'Kocor', dosePerL: 1.75, unit: 'g', role: 'Kalium tinggi pematangan buah serempak' },
+        { name: 'Calnit (Kalsium Nitrat)', method: 'Kocor', dosePerL: 1.25, unit: 'g', role: 'Ketahanan kulit buah & daya simpan' },
+        { name: 'Asam Humat + Fulvat', method: 'Kocor', dosePerL: 1.0, unit: 'g', role: 'Membuka ikatan hara sisa di media galon' }
+      ],
+      pocDoseMlPerL: 30
+    }
+  ];
+
+  function getPhaseByHst(hst) {
+    return PHASES.find(p => hst >= p.min && hst <= p.max) || PHASES[0];
+  }
+
+  function getWeatherModifiers() {
+    if (state.weatherMode === 'dry') {
+      return { volMult: 1.25, doseMult: 0.85, label: 'Kemarau (+25% Air, -15% Pekat)', note: 'Cegah plasmolisis/terbakar akar di galon 15L' };
+    }
+    if (state.weatherMode === 'rain') {
+      return { volMult: 0.85, doseMult: 1.0, label: 'Hujan Lebat (Kocor Pekat + Ca)', note: 'Kurangi volume air kocor, fokus Kalsium & Kalium' };
+    }
+    return { volMult: 1.0, doseMult: 1.0, label: 'Normal (100% Standar)', note: 'Interval rutin 5 hari sekali' };
+  }
+
+  // --- TAB NAVIGATION ---
+  document.getElementById('navBar').addEventListener('click', function(e) {
+    const btn = e.target.closest('.tab-btn');
+    if (!btn) return;
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    const panel = document.getElementById(btn.dataset.tab);
+    if (panel) panel.classList.add('active');
+    if (btn.dataset.tab === 'tab-finance') renderFinance();
+  });
+
+  // --- RENDER CALCULATOR ---
+  function renderCalculator() {
+    const hst = Math.max(1, Math.min(730, parseInt(state.hst, 10) || 1));
+    const gals = Math.max(1, parseInt(state.gallons, 10) || 100);
+    const phase = getPhaseByHst(hst);
+    const wMod = getWeatherModifiers();
+
+    document.getElementById('inputPlantDate').value = state.plantDate;
+    document.getElementById('inputGallons').value = gals;
+    document.getElementById('sliderHst').value = hst;
+    document.getElementById('lblHst').textContent = hst + ' HST';
+    document.getElementById('lblMonth').textContent = 'Bulan ke-' + Math.ceil(hst / 30);
+
+    document.getElementById('headerPhaseBadge').textContent = phase.name.split(':')[0];
+    document.getElementById('headerHstBadge').textContent = hst + ' HST • ' + gals + ' Galon';
+    document.getElementById('phaseName').textContent = phase.name;
+    document.getElementById('phaseDesc').textContent = phase.desc;
+
+    const volPerGal = Math.round(phase.volMl * wMod.volMult);
+    const totalLiters = (volPerGal * gals) / 1000;
+    document.getElementById('kpiVolPerGal').textContent = volPerGal + ' ml';
+    document.getElementById('kpiVolTotal').textContent = 'Total Larutan: ' + totalLiters.toFixed(1) + ' Liter';
+    document.getElementById('kpiWeatherFactor').textContent = wMod.label;
+    document.getElementById('kpiWeatherNote').textContent = wMod.note;
+
+    document.getElementById('biangGalCount').textContent = gals;
+    document.getElementById('tblGalCount').textContent = gals;
+    document.querySelectorAll('.bioGalCount').forEach(el => el.textContent = gals);
+
+    const tbody = document.getElementById('fertTableBody');
+    let rowsHtml = '';
+    let biangLines = [];
+
+    phase.chemicals.forEach(item => {
+      let doseL = item.dosePerL * wMod.doseMult;
+      if (state.weatherMode === 'rain' && item.name.includes('Hijau')) doseL *= 0.7;
+      if (state.weatherMode === 'rain' && item.name.includes('Calnit')) doseL *= 1.2;
+
+      const perGal = (doseL * volPerGal) / 1000;
+      const totalAll = perGal * gals;
+      const biang10L = doseL * 100; // 100x concentration in 10L
+      biangLines.push(`• <strong>${escapeHtml(item.name)}</strong>: ${biang10L.toFixed(1)} ${item.unit} / 10L biang`);
+
+      rowsHtml += `<tr>
+        <td><strong>${escapeHtml(item.name)}</strong></td>
+        <td><span class="badge badge-sky">${escapeHtml(item.method)}</span></td>
+        <td>${doseL.toFixed(2)} ${item.unit}/L</td>
+        <td>${perGal.toFixed(2)} ${item.unit}</td>
+        <td style="color:var(--gold-light); font-weight:700;">${totalAll >= 1000 ? (totalAll/1000).toFixed(2) + ' kg' : totalAll.toFixed(1) + ' ' + item.unit}</td>
+        <td style="color:var(--text-muted);">${escapeHtml(item.role)}</td>
+      </tr>`;
+    });
+
+    // Add POC Kocor row
+    const pocPerL = phase.pocDoseMlPerL;
+    const pocPerGal = (pocPerL * volPerGal) / 1000;
+    const pocTotalMl = pocPerGal * gals;
+    rowsHtml += `<tr>
+      <td><strong>POC Kocor (Organik Cair)</strong></td>
+      <td><span class="badge badge-emerald">Kocor Jeda +3 Hari</span></td>
+      <td>${pocPerL.toFixed(1)} ml/L</td>
+      <td>${pocPerGal.toFixed(1)} ml</td>
+      <td style="color:var(--emerald); font-weight:700;">${(pocTotalMl/1000).toFixed(2)} Liter</td>
+      <td style="color:var(--text-muted);">Asam amino, hormon alami & suplai karbon mikroba (kocor terpisah dari kimia)</td>
+    </tr>`;
+
+    tbody.innerHTML = rowsHtml;
+    document.getElementById('biangSummary').innerHTML = biangLines.join('<br>') +
+      `<br><span style="color:var(--sky); font-size:0.78rem;">*Catatan: Larutkan Calnit secara terpisah dari pupuk tinggi Fosfat/Sulfat (Provit Maxi/MgSO4) sebelum diencerkan agar tidak mengendap.</span>`;
+
+    // Render Bio Table
+    const bioBody = document.getElementById('bioTableBody');
+    const bioItems = [
+      { name: 'Trichoderma harzianum', perGal: '2 g / 200 ml', total: (2 * gals) + ' g', note: 'Setiap 15 hari sekali. Mencegah layu Fusarium & busuk akar.' },
+      { name: 'Mikoriza VAM (Endomikoriza)', perGal: '5 g (tabur lubang)', total: (5 * gals / 1000).toFixed(2) + ' kg', note: 'Saat tanam (0 HST) & ulang tiap 180 HST untuk perluas serapan P.' },
+      { name: 'PGPR (Bakteri Perakaran)', perGal: '5 ml / 250 ml', total: (5 * gals / 1000).toFixed(2) + ' L', note: 'Setiap 10 hari sekali (bersama POC). Memacu hormon IAA & giberelin.' },
+      { name: 'Kapur Dolomit (CaMg(CO3)2)', perGal: '15 g (tabur atas)', total: (15 * gals / 1000).toFixed(2) + ' kg', note: 'Wajib tiap 60 HST di galon 15L agar pH media stabil di 6.3–6.8.' },
+      { name: 'Top-Dressing Kompos / Kohe Matang', perGal: '250 g / galon', total: (0.25 * gals).toFixed(1) + ' kg', note: 'Setiap 90 HST untuk mengganti penyusutan volume media galon.' }
+    ];
+    bioBody.innerHTML = bioItems.map(b => `<tr>
+      <td><strong>${b.name}</strong></td>
+      <td>${b.perGal}</td>
+      <td style="color:var(--sky); font-weight:700;">${b.total}</td>
+      <td style="color:var(--text-muted);">${b.note}</td>
+    </tr>`).join('');
+  }
+
+  // --- EVENTS FOR CALCULATOR ---
+  document.getElementById('inputPlantDate').addEventListener('change', function(e) {
+    if (!e.target.value) return;
+    state.plantDate = e.target.value;
+    const d = new Date(state.plantDate + 'T00:00:00');
+    state.calYear = d.getFullYear();
+    state.calMonth = d.getMonth();
+    state.selectedDate = state.plantDate;
+    saveState();
+    renderCalculator();
+    renderCalendar();
+  });
+
+  document.getElementById('inputGallons').addEventListener('input', function(e) {
+    state.gallons = Math.max(1, parseInt(e.target.value, 10) || 1);
+    saveState();
+    renderCalculator();
+    renderFinance();
+  });
+
+  document.getElementById('sliderHst').addEventListener('input', function(e) {
+    state.hst = parseInt(e.target.value, 10) || 1;
+    saveState();
+    renderCalculator();
+  });
+
+  document.addEventListener('click', function(e) {
+    const jumpBtn = e.target.closest('[data-jump-hst]');
+    if (jumpBtn) {
+      state.hst = parseInt(jumpBtn.dataset.jumpHst, 10);
+      saveState();
+      renderCalculator();
+    }
+  });
+
+  // --- CALENDAR & CHECKLIST ---
+  const MONTH_NAMES = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+  const DAY_NAMES = ['Min','Sen','Sel','Rab','Kam','Jum','Sab'];
+
+  function dateStrFromObj(d) {
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    return `${y}-${m}-${day}`;
+  }
+
+  function getHstForDate(dateStr) {
+    const start = new Date(state.plantDate + 'T00:00:00');
+    const cur = new Date(dateStr + 'T00:00:00');
+    return Math.round((cur - start) / 86400000);
+  }
+
+  function getTasksForHst(hst) {
+    if (hst < 0 || hst > 730) return [];
+    const tasks = [];
+    if (hst === 0) {
+      tasks.push({ id: 't0', title: 'Pindah Tanam Bibit ke Galon 15L + Tabur Mikoriza 5g', type: 'Tanam' });
+    }
+    if (hst > 0 && hst % 5 === 0) {
+      const cycle = (hst / 5) % 2;
+      if (cycle === 1) {
+        tasks.push({ id: 'chem_' + hst, title: 'Kocor Pupuk Kimia Fase Aktif (Provit + Calnit)', type: 'Nutrisi' });
+      } else {
+        tasks.push({ id: 'poc_' + hst, title: 'Kocor POC Organik + PGPR (Jeda Aman dari Kimia)', type: 'Organik' });
+      }
+    }
+    if (hst > 0 && hst % 7 === 0) {
+      tasks.push({ id: 'spray_' + hst, title: 'Spray Preventif Pestisida/Fungisida Rotasi IRAC/FRAC', type: 'Proteksi' });
+    }
+    if (hst > 0 && hst % 15 === 0) {
+      tasks.push({ id: 'tricho_' + hst, title: 'Kocor Agen Hayati Trichoderma harzianum (2g/galon)', type: 'Biologi' });
+    }
+    if (hst > 0 && hst % 60 === 0) {
+      tasks.push({ id: 'dolomit_' + hst, title: 'Tabur Kapur Dolomit 15g/galon (Stabilisasi pH Media)', type: 'Media' });
+    }
+    if (hst >= 65 && hst % 4 === 0) {
+      tasks.push({ id: 'panen_' + hst, title: 'Petik Panen Cabai Rawit Merah & Sortasi', type: 'Panen' });
+    }
+    return tasks;
+  }
+
+  function renderCalendar() {
+    const year = state.calYear;
+    const month = state.calMonth;
+    document.getElementById('calMonthTitle').textContent = MONTH_NAMES[month] + ' ' + year;
+    document.getElementById('calGridHeader').innerHTML = DAY_NAMES.map(d => `<div class="cal-head">${d}</div>`).join('');
+
+    const firstDay = new Date(year, month, 1).getDay();
+    const daysInMonth = new Date(year, month + 1, 0).getDate();
+    let html = '';
+
+    for (let i = 0; i < firstDay; i++) {
+      html += `<div class="cal-cell" style="opacity:0.25; cursor:default;"></div>`;
+    }
+
+    let monthTotalTasks = 0;
+    let monthDoneTasks = 0;
+
+    for (let day = 1; day <= daysInMonth; day++) {
+      const dStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+      const hst = getHstForDate(dStr);
+      const tasks = getTasksForHst(hst);
+      const doneCount = tasks.filter(t => !!state.completedTasks[dStr + '_' + t.id]).length;
+      monthTotalTasks += tasks.length;
+      monthDoneTasks += doneCount;
+
+      const isSelected = state.selectedDate === dStr;
+      const allDone = tasks.length > 0 && doneCount === tasks.length;
+
+      let chipsHtml = '';
+      if (tasks.length > 0) {
+        const firstTask = tasks[0];
+        const key = dStr + '_' + firstTask.id;
+        const checked = !!state.completedTasks[key];
+        chipsHtml += `<label class="cal-task-chip ${checked ? 'checked' : ''}" data-stop-prop="1">
+          <input type="checkbox" class="cal-quick-chk" data-task-key="${key}" ${checked ? 'checked' : ''}>
+          <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${escapeHtml(firstTask.type)}${tasks.length > 1 ? ' +' + (tasks.length - 1) : ''}</span>
+        </label>`;
+      }
+
+      html += `<div class="cal-cell ${isSelected ? 'selected' : ''} ${allDone ? 'done-all' : ''}" data-cal-date="${dStr}">
+        <div class="cal-day-top">
+          <span>${day}</span>
+          ${hst >= 0 && hst <= 730 ? `<span class="cal-hst">${hst} HST</span>` : ''}
+        </div>
+        <div>${chipsHtml}</div>
+      </div>`;
+    }
+
+    document.getElementById('calGridBody').innerHTML = html;
+    const pct = monthTotalTasks > 0 ? Math.round((monthDoneTasks / monthTotalTasks) * 100) : 0;
+    document.getElementById('calMonthProgress').textContent = `Selesai: ${pct}% (${monthDoneTasks}/${monthTotalTasks})`;
+    renderDailyChecklist();
+  }
+
+  function renderDailyChecklist() {
+    const dStr = state.selectedDate;
+    const hst = getHstForDate(dStr);
+    document.getElementById('selectedDateLabel').textContent = 'Agenda: ' + dStr;
+    document.getElementById('selectedDateHst').textContent = (hst >= 0 && hst <= 730) ? (hst + ' HST') : 'Di luar 0–730 HST';
+
+    const tasks = getTasksForHst(hst);
+    const listEl = document.getElementById('dailyTaskList');
+
+    if (tasks.length === 0) {
+      listEl.innerHTML = `<div class="kpi" style="font-size:0.82rem; color:var(--text-muted);">Tidak ada jadwal pemupukan/penyemprotan utama pada tanggal ini. Lakukan kontrol penyiraman air bersih dan sanitasi gulma galon.</div>`;
+      return;
+    }
+
+    const filtered = tasks.filter(t => {
+      const isDone = !!state.completedTasks[dStr + '_' + t.id];
+      if (state.taskFilter === 'done') return isDone;
+      if (state.taskFilter === 'pending') return !isDone;
+      return true;
+    });
+
+    if (filtered.length === 0) {
+      listEl.innerHTML = `<div class="kpi" style="font-size:0.82rem; color:var(--emerald);">Semua kegiatan pada filter ini sudah beres!</div>`;
+      return;
+    }
+
+    listEl.innerHTML = filtered.map(t => {
+      const key = dStr + '_' + t.id;
+      const isDone = !!state.completedTasks[key];
+      return `<label class="check-item ${isDone ? 'completed' : ''}">
+        <input type="checkbox" class="cal-quick-chk" data-task-key="${key}" ${isDone ? 'checked' : ''}>
+        <div>
+          <div style="font-size:0.83rem; font-weight:700; ${isDone ? 'text-decoration:line-through; color:var(--emerald);' : ''}">${escapeHtml(t.title)}</div>
+          <span class="badge badge-sky" style="margin-top:4px;">${escapeHtml(t.type)}</span>
+        </div>
+      </label>`;
+    }).join('');
+  }
+
+  document.getElementById('btnPrevMonth').addEventListener('click', function() {
+    state.calMonth--;
+    if (state.calMonth < 0) { state.calMonth = 11; state.calYear--; }
+    renderCalendar();
+  });
+
+  document.getElementById('btnNextMonth').addEventListener('click', function() {
+    state.calMonth++;
+    if (state.calMonth > 11) { state.calMonth = 0; state.calYear++; }
+    renderCalendar();
+  });
+
+  document.getElementById('btnTodayCal').addEventListener('click', function() {
+    const now = new Date();
+    state.calYear = now.getFullYear();
+    state.calMonth = now.getMonth();
+    state.selectedDate = dateStrFromObj(now);
+    const hst = getHstForDate(state.selectedDate);
+    if (hst >= 1 && hst <= 730) { state.hst = hst; renderCalculator(); }
+    saveState();
+    renderCalendar();
+  });
+
+  document.getElementById('btnCheckAllDay').addEventListener('click', function() {
+    const hst = getHstForDate(state.selectedDate);
+    getTasksForHst(hst).forEach(t => { state.completedTasks[state.selectedDate + '_' + t.id] = true; });
+    saveState();
+    renderCalendar();
+  });
+
+  document.getElementById('btnResetDay').addEventListener('click', function() {
+    const hst = getHstForDate(state.selectedDate);
+    getTasksForHst(hst).forEach(t => { delete state.completedTasks[state.selectedDate + '_' + t.id]; });
+    saveState();
+    renderCalendar();
+  });
+
+  document.addEventListener('change', function(e) {
+    if (e.target.classList.contains('cal-quick-chk')) {
+      const key = e.target.dataset.taskKey;
+      if (e.target.checked) state.completedTasks[key] = true;
+      else delete state.completedTasks[key];
+      saveState();
+      renderCalendar();
+    }
+  });
+
+  document.addEventListener('click', function(e) {
+    if (e.target.closest('[data-stop-prop]')) return;
+    const cell = e.target.closest('[data-cal-date]');
+    if (cell) {
+      state.selectedDate = cell.dataset.calDate;
+      const hst = getHstForDate(state.selectedDate);
+      if (hst >= 1 && hst <= 730) {
+        state.hst = hst;
+        renderCalculator();
+      }
+      saveState();
+      renderCalendar();
+    }
+    const fBtn = e.target.closest('[data-filter-task]');
+    if (fBtn) {
+      state.taskFilter = fBtn.dataset.filterTask;
+      document.querySelectorAll('[data-filter-task]').forEach(b => b.classList.remove('btn-sky'));
+      fBtn.classList.add('btn-sky');
+      renderDailyChecklist();
+    }
+  });
+
+  // --- WEATHER & SEASON ---
+  function renderWeather() {
+    document.getElementById('wTemp').textContent = state.temp + ' °C';
+    document.getElementById('wHum').textContent = 'Kelembapan: ' + state.humidity + '%';
+    document.getElementById('wRain').textContent = state.rain + ' mm';
+    document.getElementById('wLocationInfo').textContent = 'Lokasi Aktif: ' + state.locationName;
+
+    ['simDry', 'simNormal', 'simRain'].forEach(id => document.getElementById(id).classList.remove('btn-sky'));
+    const advice = document.getElementById('weatherAdviceBox');
+    if (state.weatherMode === 'dry') {
+      document.getElementById('simDry').classList.add('btn-sky');
+      advice.innerHTML = `<strong style="color:var(--gold-light);">Mode Kemarau / Suhu Tinggi Aktif:</strong><br>
+      • Penguapan di galon 15L meningkat drastis. Volume air kocor dinaikkan +25% namun konsentrasi pupuk diturunkan 15% agar EC larutan tetap aman (< 1.8 mS/cm).<br>
+      • Waspadai serangan <strong>Tungau Kuning & Thrips</strong>. Tambahkan perekat non-ionik saat penyemprotan sore hari.`;
+    } else if (state.weatherMode === 'rain') {
+      document.getElementById('simRain').classList.add('btn-sky');
+      advice.innerHTML = `<strong style="color:var(--sky);">Mode Hujan Lebat / Kelembapan Tinggi Aktif:</strong><br>
+      • Dosis Nitrogen (Provit Hijau) dipangkas 30% untuk mencegah jaringan lunak rentan jamur, sementara <strong>Calnit (Kalsium)</strong> dinaikkan +20% untuk memperkuat dinding sel.<br>
+      • Pastikan lubang drainase dasar galon 15L lancar dan aplikasi <em>Trichoderma</em> diperketat untuk mencegah Antraknosa (patek) dan Layu Fusarium.`;
+    } else {
+      document.getElementById('simNormal').classList.add('btn-sky');
+      advice.innerHTML = `<strong style="color:var(--emerald);">Mode Cuaca Normal / Optimal Aktif:</strong><br>
+      • Dosis kocor dan foliar berjalan 100% sesuai kurva fase HST. Penyiraman air bersih dilakukan pagi hari (06.30–08.30 WIB) dan aplikasi foliar sore hari (15.30–17.00 WIB).`;
+    }
+  }
+
+  document.addEventListener('click', function(e) {
+    const simBtn = e.target.closest('[data-sim-weather]');
+    if (simBtn) {
+      state.weatherMode = simBtn.dataset.simWeather;
+      saveState();
+      renderWeather();
+      renderCalculator();
+    }
+  });
+
+  document.getElementById('btnFetchGps').addEventListener('click', function() {
+    const info = document.getElementById('wLocationInfo');
+    info.textContent = 'Mengambil koordinat GPS & data satelit Open-Meteo...';
+    if (!navigator.geolocation) {
+      info.textContent = 'GPS tidak didukung browser ini. Menggunakan data Purwokerto.';
+      return;
+    }
+    navigator.geolocation.getCurrentPosition(function(pos) {
+      const lat = pos.coords.latitude.toFixed(4);
+      const lon = pos.coords.longitude.toFixed(4);
+      fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,precipitation`)
+        .then(r => r.json())
+        .then(data => {
+          if (data && data.current) {
+            state.temp = data.current.temperature_2m;
+            state.humidity = data.current.relative_humidity_2m;
+            state.rain = data.current.precipitation;
+            state.locationName = `GPS (${lat}, ${lon}) • Live Open-Meteo`;
+            if (state.rain > 3) state.weatherMode = 'rain';
+            else if (state.temp > 32) state.weatherMode = 'dry';
+            else state.weatherMode = 'normal';
+            saveState();
+            renderWeather();
+            renderCalculator();
+          }
+        })
+        .catch(() => {
+          info.textContent = 'Gagal terhubung ke server cuaca (mode offline aktif).';
+        });
+    }, function() {
+      info.textContent = 'Izin GPS ditolak. Menggunakan lokasi default Purwokerto.';
+    });
+  });
+
+  document.getElementById('btnDefaultLoc').addEventListener('click', function() {
+    state.temp = 28.5; state.humidity = 76; state.rain = 2.4;
+    state.locationName = 'Purwokerto, Jawa Tengah (Default)';
+    state.weatherMode = 'normal';
+    saveState();
+    renderWeather();
+    renderCalculator();
+  });
+
+  // --- CAMERA & AI PLANT VISION ---
+  let mediaStream = null;
+  let facingMode = 'environment';
+  const camVideo = document.getElementById('camVideo');
+  const previewImg = document.getElementById('previewImg');
+  const inputGeminiKey = document.getElementById('inputGeminiKey');
+  inputGeminiKey.value = state.geminiKey || '';
+  inputGeminiKey.addEventListener('input', function(e) {
+    state.geminiKey = e.target.value.trim();
+    saveState();
+  });
+
+  async function startCamera() {
+    try {
+      if (mediaStream) mediaStream.getTracks().forEach(t => t.stop());
+      mediaStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: facingMode } });
+      camVideo.srcObject = mediaStream;
+      camVideo.style.display = 'block';
+      previewImg.style.display = 'none';
+      document.getElementById('btnCaptureCam').style.display = 'inline-block';
+      document.getElementById('btnSwitchCam').style.display = 'inline-block';
+    } catch (err) {
+      document.getElementById('visionResultBox').innerHTML = `<span style="color:var(--rose);">Tidak dapat mengakses kamera (${escapeHtml(err.message)}). Pastikan izin kamera aktif atau gunakan tombol Pilih dari Galeri.</span>`;
+    }
+  }
+
+  document.getElementById('btnStartCam').addEventListener('click', startCamera);
+  document.getElementById('btnSwitchCam').addEventListener('click', function() {
+    facingMode = (facingMode === 'environment') ? 'user' : 'environment';
+    startCamera();
+  });
+
+  document.getElementById('btnCaptureCam').addEventListener('click', function() {
+    const canvas = document.getElementById('camCanvas');
+    canvas.width = camVideo.videoWidth || 640;
+    canvas.height = camVideo.videoHeight || 480;
+    canvas.getContext('2d').drawImage(camVideo, 0, 0, canvas.width, canvas.height);
+    const dataUrl = canvas.toDataURL('image/jpeg', 0.85);
+    if (mediaStream) mediaStream.getTracks().forEach(t => t.stop());
+    camVideo.style.display = 'none';
+    document.getElementById('btnCaptureCam').style.display = 'none';
+    previewImg.src = dataUrl;
+    previewImg.style.display = 'block';
+    analyzeImage(dataUrl);
+  });
+
+  document.getElementById('inputGallery').addEventListener('change', function(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(ev) {
+      if (mediaStream) mediaStream.getTracks().forEach(t => t.stop());
+      camVideo.style.display = 'none';
+      previewImg.src = ev.target.result;
+      previewImg.style.display = 'block';
+      analyzeImage(ev.target.result);
+    };
+    reader.readAsDataURL(file);
+  });
+
+  function analyzeColorOffline(dataUrl) {
+    const img = new Image();
+    img.onload = function() {
+      const c = document.createElement('canvas');
+      c.width = 64; c.height = 64;
+      const ctx = c.getContext('2d');
+      ctx.drawImage(img, 0, 0, 64, 64);
+      const data = ctx.getImageData(0, 0, 64, 64).data;
+      let rSum = 0, gSum = 0, bSum = 0, yellowPx = 0, brownPx = 0;
+      const total = data.length / 4;
+      for (let i = 0; i < data.length; i += 4) {
+        const r = data[i], g = data[i+1], b = data[i+2];
+        rSum += r; gSum += g; bSum += b;
+        if (r > 150 && g > 140 && b < 90) yellowPx++;
+        if (r > 90 && r < 160 && g < 95 && b < 70) brownPx++;
+      }
+      const yellowRatio = (yellowPx / total) * 100;
+      const brownRatio = (brownPx / total) * 100;
+      let diagKey = 'sehat';
+      if (brownRatio > 14) diagKey = 'patek';
+      else if (yellowRatio > 18) diagKey = 'keriting';
+      renderDiagnosisResult(diagKey, `Analisis Spektrum Warna Offline (Kuning: ${yellowRatio.toFixed(1)}%, Bercak Cokelat: ${brownRatio.toFixed(1)}%)`);
+    };
+    img.src = dataUrl;
+  }
+
+  async function analyzeImage(dataUrl) {
+    const box = document.getElementById('visionResultBox');
+    box.innerHTML = `<span style="color:var(--sky);">⏳ Menganalisis jaringan daun/buah cabai secara realtime...</span>`;
+    if (state.geminiKey) {
+      try {
+        const base64Data = dataUrl.split(',')[1];
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(state.geminiKey)}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [{
+              parts: [
+                { text: 'Anda adalah ahli agronomi cabai rawit dalam galon 15L. Diagnosis gejala penyakit/hama/defisiensi pada foto ini secara singkat dalam Bahasa Indonesia: 1) Nama Penyakit/Hama, 2) Penyebab, 3) Bahan Aktif (IRAC/FRAC) & Dosis, 4) Nutrisi Pemulihan.' },
+                { inlineData: { mimeType: 'image/jpeg', data: base64Data } }
+              ]
+            }]
+          })
+        });
+        const json = await res.json();
+        const text = json?.candidates?.[0]?.content?.parts?.[0]?.text;
+        if (text) {
+          box.innerHTML = `<strong style="color:var(--gold-light);">Hasil Diagnosis Gemini Vision AI:</strong><br><div style="margin-top:8px; white-space:pre-line;">${escapeHtml(text)}</div>`;
+          return;
+        }
+      } catch (e) {}
+    }
+    analyzeColorOffline(dataUrl);
+  }
+
+  function renderDiagnosisResult(type, sourceLabel) {
+    const box = document.getElementById('visionResultBox');
+    const db = {
+      keriting: {
+        title: 'Indikasi: Virus Gemini (Kuning) / Serangan Thrips & Kutu Kebul',
+        cause: 'Vektor kutu kebul (Bemisia tabaci) atau thrips yang mengisap cairan pucuk daun.',
+        action: '1) Semprot Abamektin 18 EC (0.5 ml/L) rotasi Imidakloprid (0.5 g/L) sore hari.<br>2) Tingkatkan ketahanan dinding sel dengan <strong>Calnit 1.5 g/L</strong> + Silika.<br>3) Kocor Asam Humat + PGPR untuk memacu tunas baru yang sehat.'
+      },
+      patek: {
+        title: 'Indikasi: Antraknosa / Patek (Colletotrichum sp.) atau Bercak Cercospora',
+        cause: 'Kelembapan tinggi dan kekurangan Kalsium pada kulit buah.',
+        action: '1) Petik dan musnahkan buah terinfeksi agar spora tidak menyebar.<br>2) Semprot Azoksistrobin + Difenokonazol (1 ml/L) rotasi Mankozeb (2 g/L).<br>3) Naikkan dosis <strong>Calnit + Provit Maxi</strong> dan pangkas daun bawah yang terlalu rimbun.'
+      },
+      layu: {
+        title: 'Indikasi: Layu Fusarium / Layu Bakteri pada Media Galon 15L',
+        cause: 'Media galon terlalu asam (pH < 5.5) atau drainase bawah tersumbat.',
+        action: '1) Cek lubang drainase dasar galon 15L dan tabur <strong>Dolomit 15 g/galon</strong>.<br>2) Kocor <strong>Trichoderma harzianum (3 g/galon)</strong> + Tembaga Hidroksida pada pangkal batang.<br>3) Hentikan sementara pupuk Nitrogen tinggi (Provit Hijau).'
+      },
+      sehat: {
+        title: 'Status Visual: Tajuk Hijau Sehat / Klorofil Optimal',
+        cause: 'Tidak terdeteksi dominasi bercak nekrosis maupun klorosis berat.',
+        action: 'Lanjutkan jadwal pemupukan interval 5 hari (Provit + Calnit + POC) dan lakukan penyemprotan preventif Minyak Mimba / Trichoderma seminggu sekali.'
+      }
+    };
+    const item = db[type] || db.sehat;
+    box.innerHTML = `<span class="badge badge-sky">${escapeHtml(sourceLabel)}</span>
+      <h4 style="color:var(--gold-light); margin:8px 0 6px;">${item.title}</h4>
+      <p style="color:var(--text-muted); margin-bottom:8px;"><strong>Penyebab:</strong> ${item.cause}</p>
+      <div style="background:#0F1522; padding:10px; border-radius:10px; border:1px solid var(--border-subtle);">
+        <strong style="color:var(--emerald);">Protokol Penanganan:</strong><br>${item.action}
+      </div>`;
+  }
+
+  document.addEventListener('click', function(e) {
+    const qBtn = e.target.closest('[data-quick-diag]');
+    if (qBtn) renderDiagnosisResult(qBtn.dataset.quickDiag, 'Simulasi Gejala Visual');
+  });
+
+  // --- FINANCE, CAPEX, OPEX & PROFIT/LOSS ---
+  function getFinanceItems() {
+    const g = Math.max(1, parseInt(state.gallons, 10) || 100);
+    const baseItems = [
+      { id: 'c1', cat: 'CAPEX', name: `Galon Bekas 15L + Lubang Drainase (${g} unit @ Rp 6.000)`, amount: g * 6000, fixed: true },
+      { id: 'c2', cat: 'CAPEX', name: `Media Tanam Kompos + Sekam Bakar + Tanah (${g} galon @ Rp 4.500)`, amount: g * 4500, fixed: true },
+      { id: 'c3', cat: 'CAPEX', name: `Bibit Cabai Rawit Unggul + Tray Semai (${g} pohon @ Rp 1.500)`, amount: g * 1500, fixed: true },
+      { id: 'c4', cat: 'CAPEX', name: `Ajir Bambu + Tali Pengikat (${g} set @ Rp 2.000)`, amount: g * 2000, fixed: true },
+      { id: 'c5', cat: 'CAPEX', name: 'Sprayer Elektrik/Manual, Timbangan Digital & Gelas Ukur', amount: 450000, fixed: true },
+      { id: 'o1', cat: 'OPEX', name: `Pupuk Kimia (Provit Hijau, Maxi, Calnit, KNO3, Humat) 2 Thn`, amount: g * 14500, fixed: true },
+      { id: 'o2', cat: 'OPEX', name: `Bahan POC Kocor, Molase, Mikroba Trichoderma & Dolomit 2 Thn`, amount: g * 6500, fixed: true },
+      { id: 'o3', cat: 'OPEX', name: `Pestisida, Fungisida Rotasi & Perekat 2 Tahun`, amount: g * 7500, fixed: true },
+      { id: 'o4', cat: 'OPEX', name: `Listrik Pompa Air, Kemasan Panen & Perawatan Media 2 Thn`, amount: g * 5000, fixed: true }
+    ];
+    return baseItems.concat(state.customCosts || []);
+  }
+
+  function renderFinance() {
+    const g = Math.max(1, parseInt(state.gallons, 10) || 100);
+    const yieldPerGal = parseFloat(state.yieldPerGal) || 2.8;
+    const pricePerKg = parseFloat(state.pricePerKg) || 32000;
+    const bufferPct = parseFloat(state.bufferPct) || 0;
+
+    document.getElementById('finYieldPerGal').value = yieldPerGal;
+    document.getElementById('finPricePerKg').value = pricePerKg;
+    document.getElementById('finBufferPct').value = bufferPct;
+
+    const items = getFinanceItems();
+    const subTotal = items.reduce((acc, it) => acc + (Number(it.amount) || 0), 0);
+    const bufferAmt = subTotal * (bufferPct / 100);
+    const totalCost = subTotal + bufferAmt;
+
+    const totalKg = g * yieldPerGal;
+    const totalRev = totalKg * pricePerKg;
+    const netProfit = totalRev - totalCost;
+    const roi = totalCost > 0 ? (netProfit / totalCost) * 100 : 0;
+    const margin = totalRev > 0 ? (netProfit / totalRev) * 100 : 0;
+    const hpp = totalKg > 0 ? totalCost / totalKg : 0;
+    const bepKg = pricePerKg > 0 ? totalCost / pricePerKg : 0;
+
+    document.getElementById('finTotalCost').textContent = formatRp(totalCost);
+    document.getElementById('finCostPerGal').textContent = formatRp(totalCost / g) + ' / galon (2 thn)';
+    document.getElementById('finTotalRev').textContent = formatRp(totalRev);
+    document.getElementById('finTotalKg').textContent = totalKg.toFixed(1) + ' kg total panen';
+
+    const profitEl = document.getElementById('finNetProfit');
+    profitEl.textContent = formatRp(netProfit);
+    profitEl.className = 'kpi-val ' + (netProfit >= 0 ? 'emerald' : 'rose');
+    document.getElementById('finRoiMargin').textContent = `ROI: ${roi.toFixed(1)}% • Margin: ${margin.toFixed(1)}%`;
+
+    document.getElementById('finHppBep').textContent = formatRp(hpp) + ' / kg';
+    document.getElementById('finBepKg').textContent = `BEP: ${bepKg.toFixed(1)} kg panen`;
+
+    const tbody = document.getElementById('financeTableBody');
+    let html = items.map(it => `<tr>
+      <td><span class="badge ${it.cat === 'CAPEX' ? 'badge-gold' : 'badge-sky'}">${it.cat}</span></td>
+      <td>${escapeHtml(it.name)}</td>
+      <td style="font-weight:700;">${formatRp(it.amount)}</td>
+      <td>${it.fixed ? '<span style="color:var(--text-muted); font-size:0.74rem;">Otomatis</span>' : `<button class="btn" data-del-cost="${it.id}" style="padding:3px 8px; color:var(--rose);">✕</button>`}</td>
+    </tr>`).join('');
+    html += `<tr>
+      <td><span class="badge badge-emerald">BUFFER</span></td>
+      <td>Dana Cadangan Tak Terduga (${bufferPct}%)</td>
+      <td style="font-weight:700; color:var(--gold-light);">${formatRp(bufferAmt)}</td>
+      <td>-</td>
+    </tr>`;
+    tbody.innerHTML = html;
+
+    drawCashflowChart(totalCost, totalRev);
+  }
+
+  function drawCashflowChart(totalCost, totalRev) {
+    const canvas = document.getElementById('cashflowCanvas');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    const w = canvas.width, h = canvas.height;
+    ctx.clearRect(0, 0, w, h);
+
+    // Points across 0..730 HST (9 milestones)
+    const milestones = [0, 60, 120, 180, 270, 365, 480, 600, 730];
+    const capex = totalCost * 0.42;
+    const opex = totalCost * 0.58;
+    const cashPoints = milestones.map(hst => {
+      const cumCost = capex + opex * (hst / 730);
+      const revRatio = hst <= 65 ? 0 : Math.pow((hst - 65) / (730 - 65), 1.05);
+      const cumRev = totalRev * revRatio;
+      return cumRev - cumCost;
+    });
+
+    const minVal = Math.min(...cashPoints, -100000);
+    const maxVal = Math.max(...cashPoints, 100000);
+    const padL = 58, padR = 18, padT = 20, padB = 28;
+    const plotW = w - padL - padR;
+    const plotH = h - padT - padB;
+
+    function yPos(val) {
+      return padT + plotH - ((val - minVal) / (maxVal - minVal)) * plotH;
+    }
+
+    // Zero line (BEP)
+    const yZero = yPos(0);
+    ctx.strokeStyle = 'rgba(245, 158, 11, 0.5)';
+    ctx.setLineDash([4, 4]);
+    ctx.beginPath(); ctx.moveTo(padL, yZero); ctx.lineTo(w - padR, yZero); ctx.stroke();
+    ctx.setLineDash([]);
+
+    ctx.fillStyle = '#94A3B8';
+    ctx.font = '10px sans-serif';
+    ctx.fillText('BEP Rp 0', 6, yZero + 3);
+
+    // Cashflow curve
+    ctx.strokeStyle = '#38BDF8';
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    cashPoints.forEach((val, idx) => {
+      const x = padL + (idx / (milestones.length - 1)) * plotW;
+      const y = yPos(val);
+      if (idx === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    });
+    ctx.stroke();
+
+    // Points & labels
+    cashPoints.forEach((val, idx) => {
+      const x = padL + (idx / (milestones.length - 1)) * plotW;
+      const y = yPos(val);
+      ctx.fillStyle = val >= 0 ? '#10B981' : '#F59E0B';
+      ctx.beginPath(); ctx.arc(x, y, 4, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#94A3B8';
+      ctx.fillText(milestones[idx] + 'h', x - 10, h - 8);
+    });
+  }
+
+  ['finYieldPerGal', 'finPricePerKg', 'finBufferPct'].forEach(id => {
+    document.getElementById(id).addEventListener('input', function(e) {
+      const v = parseFloat(e.target.value) || 0;
+      if (id === 'finYieldPerGal') state.yieldPerGal = v;
+      if (id === 'finPricePerKg') state.pricePerKg = v;
+      if (id === 'finBufferPct') state.bufferPct = v;
+      saveState();
+      renderFinance();
+    });
+  });
+
+  document.getElementById('btnAddCost').addEventListener('click', function() {
+    const cat = document.getElementById('newCostType').value;
+    const name = document.getElementById('newCostName').value.trim();
+    const amount = parseFloat(document.getElementById('newCostAmount').value) || 0;
+    if (!name || amount <= 0) return;
+    state.customCosts.push({ id: 'cust_' + Date.now(), cat, name, amount, fixed: false });
+    document.getElementById('newCostName').value = '';
+    document.getElementById('newCostAmount').value = '';
+    saveState();
+    renderFinance();
+  });
+
+  document.addEventListener('click', function(e) {
+    const delBtn = e.target.closest('[data-del-cost]');
+    if (delBtn) {
+      const id = delBtn.dataset.delCost;
+      state.customCosts = state.customCosts.filter(c => c.id !== id);
+      saveState();
+      renderFinance();
+    }
+  });
+
+  document.getElementById('btnExportCsv').addEventListener('click', function() {
+    const items = getFinanceItems();
+    let csv = 'Kategori,Komponen Biaya,Total (Rp)\n';
+    items.forEach(it => {
+      csv += `${it.cat},"${it.name.replace(/"/g, '""')}",${it.amount}\n`;
+    });
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `Laporan_Agribisnis_Galon15L_${state.gallons}Galon.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+  });
+
+  // --- PWA INSTALL & SERVICE WORKER ---
+  let deferredPrompt = null;
+  window.addEventListener('beforeinstallprompt', function(e) {
+    e.preventDefault();
+    deferredPrompt = e;
+  });
+
+  document.getElementById('btnOpenInstall').addEventListener('click', function() {
+    document.getElementById('installModal').classList.add('open');
+  });
+  document.getElementById('btnCloseInstall').addEventListener('click', function() {
+    document.getElementById('installModal').classList.remove('open');
+  });
+  document.getElementById('btnTriggerPwaPrompt').addEventListener('click', async function() {
+    if (deferredPrompt) {
+      deferredPrompt.prompt();
+      await deferredPrompt.userChoice;
+      deferredPrompt = null;
+      document.getElementById('installModal').classList.remove('open');
+    } else {
+      alert('Gunakan menu browser (⋮) -> "Tambahkan ke Layar Utama" (Install App) di Android/Chrome untuk memasang aplikasi ini ke perangkat Anda.');
+    }
+  });
+
+  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+    navigator.serviceWorker.register('sw.js').catch(function() {});
+  }
+
+  // --- INITIALIZE ALL ---
+  renderCalculator();
+  renderCalendar();
+  renderWeather();
+  renderFinance();
+})();
+</script>
+</body>
+</html>

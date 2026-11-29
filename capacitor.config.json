@@ -1,0 +1,9 @@
+{
+  "appId": "id.agritech.galon15l",
+  "appName": "Smart Agritech Galon 15L",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "server": {
+    "androidScheme": "https"
+  }
+}

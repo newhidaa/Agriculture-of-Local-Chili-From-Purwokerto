@@ -1,0 +1,18 @@
+{
+  "name": "Smart Agritech & Agribisnis Galon 15L",
+  "short_name": "AgriGalon15L",
+  "description": "Kalkulator Nutrisi, Kalender Checklist, Cuaca Realtime, Deteksi Penyakit AI & Laba/Rugi Cabai Rawit Galon 15L (1-730 HST).",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#07090E",
+  "theme_color": "#07090E",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
